@@ -17,19 +17,17 @@ SHELL ["/usr/bin/zsh", "-c"]
 USER vscode
 
 # Install rust
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && source $HOME/.cargo/env
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
-# Install nvm, yarn, npm, pnpm
-RUN curl -o- https://raw.githubusercontent.com/devcontainers/features/main/src/node/install.sh | sudo bash
+# Tambahkan PATH agar binary rust, solc-select, dan foundry terbaca
+ENV PATH="/home/vscode/.foundry/bin:/home/vscode/.cargo/bin:/home/vscode/.local/bin:${PATH}"
 
 # Install solc-select
 RUN pipx install solc-select
 
-# Foundry
+# Foundry (baris Node.js dihapus karena bermasalah)
 RUN curl -L https://foundry.paradigm.xyz | zsh
-
 RUN foundryup
 
 # Clean up
 RUN sudo apt-get autoremove -y && sudo apt-get clean -y
-
